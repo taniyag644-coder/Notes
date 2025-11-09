@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes Library</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: white;
+            margin: 0;
+            padding: 0;
+            transition: 0.4s ease;
+        }
+
+        /* LIGHT MODE FIX ✅ */
+        body:not(.dark) {
+            background: #f4f4f4;
+            color: #111;
+        }
+        body:not(.dark) .box {
+            background: white;
+            color: #111;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(45deg, #002b59, #004080);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            animation: fadeDown 0.6s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 880px;
+            margin: auto;
+            padding: 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 12px rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+        .box:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #00aaff;
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #0066ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        a.button:hover {
+            background: #004ecc;
+            transform: scale(1.05);
+        }
+
+        .about-btn {
+            display: inline-block;
+            background: #004ecc;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .about-btn:hover {
+            transform: scale(1.05);
+            background: #004ecc;
+        }
+
+        footer {
+            background: #002b59;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            margin-top: 35px;
+            animation: fadeUp 0.6s ease;
+        }
+
+        #modeToggle {
+            position: fixed;
+            right: 14px;
+            top: 14px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #222;
+            color: white;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 22px; }
+            a.button, .about-btn {
+                width: 100%;
+                font-size: 17px;
+                display: block;
+                text-align: center;
+            }
+            .box { padding: 15px; }
+        }
+
+        @keyframes fadeIn { from {opacity:0;transform:translateY(15px);} to {opacity:1;transform:translateY(0);} }
+        @keyframes fadeDown { from {opacity:0;transform:translateY(-15px);} to {opacity:1;transform:translateY(0);} }
+        @keyframes fadeUp { from {opacity:0;transform:translateY(15px);} to {opacity:1;transform:translateY(0);} }
+    </style>
+</head>
+
+<body class="dark">
+
+<!-- Mode Toggle Button -->
+<button id="modeToggle" onclick="toggleDarkMode()">☀️ Light Mode</button>
+
+<header>
+    <h1>📘 My College Notes Website</h1>
+    <p>All Subjects • All Units • One Click Study</p>
+</header>
+
+<div class="container">
+
+    <div class="box">
+        <h2>✅ How to Use</h2>
+        <ul>
+            <li>Open Subjects</li>
+            <li>Select Subject</li>
+            <li>Open Units & Read</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h2>✅ Why this Website?</h2>
+        <p>Your notes are stored at one place — clean, safe, organized.</p>
+    </div>
+
+    <div class="box">
+        <h2>✅ Benefits</h2>
+        <ul>
+            <li>Exam revision becomes easy</li>
+            <li>No WhatsApp searching</li>
+            <li>Unit-wise clean structure</li>
+            <li>Share with friends</li>
+        </ul>
+    </div>
+
+    <div class="box" style="text-align:center;">
+        <a href="subjects.html" class="button">📚 Go to Subjects</a>
+    </div>
+
+    <div style="text-align:center;">
+        <a href="about.html" class="about-btn">About Me</a>
+    </div>
+
+</div>
+
+<footer>
+    Developed By: <b>TANIYA GUPTA</b> | B.Tech (Sem-3)
+</footer>
+
+<script>
+    // ✅ Load saved theme on refresh
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.remove("dark");
+        document.getElementById("modeToggle").innerText = "🌙 Dark Mode";
+        document.getElementById("modeToggle").style.background = "white";
+        document.getElementById("modeToggle").style.color = "black";
+    }
+
+    function toggleDarkMode() {
+        if (document.body.classList.contains("dark")) {
+            document.body.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+            document.getElementById("modeToggle").innerText = "🌙 Dark Mode";
+            document.getElementById("modeToggle").style.background = "white";
+            document.getElementById("modeToggle").style.color = "black";
+        } else {
+            document.body.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            document.getElementById("modeToggle").innerText = "☀️ Light Mode";
+            document.getElementById("modeToggle").style.background = "#222";
+            document.getElementById("modeToggle").style.color = "white";
+        }
+    }
+</script>
+
+</body>
+</html>

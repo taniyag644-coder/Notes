@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f0f0f;
+        color: white;
+        margin: 0;
+        padding: 0;
+        animation: fade 0.6s ease;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 700px;
+        margin: auto;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .card {
+        background: #1c1c1c;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(255,255,255,0.06);
+        animation: pop 0.6s ease;
+    }
+
+    img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #00aaff;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #00aaff;
+        margin: 0;
+        padding: 0;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 25px;
+        margin-top: 12px;
+    }
+
+    a {
+        display: inline-block;
+        background: #0066ff;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 18px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    a:hover {
+        transform: scale(1.05);
+        background: #004ecc;
+    }
+
+    @keyframes pop {
+        0% {transform: scale(0.8); opacity:0;}
+        100% {transform: scale(1); opacity:1;}
+    }
+
+    @keyframes fade {
+        from {opacity:0;}
+        to {opacity:1;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <img src="woman.png">
+        <h2>👩‍💻 Hi, I'm Taniya Gupta</h2>
+        <p>B.tech (Sem-3) Student</p>
+        <p>I built this website to organize all subjects and unit notes in one place.
+           Easy to access, simple to revise, helpful for everyone.</p>
+        <p>My goal is to learn, build useful projects and share knowledge.</p>
+
+        <div class="box" style="text-align:center;">
+        <a href="subjects.html" class="button">📚 Go to Subjects</a>
+    </div>
+    </div>
+</div>
+
+</body>
+</html>
