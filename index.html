@@ -135,7 +135,7 @@
 <body class="dark">
 
 <!-- Mode Toggle Button -->
-<button id="modeToggle" onclick="toggleDarkMode()">☀️ Light Mode</button>
+<button id="modeToggle" onclick="toggleDarkMode()">☀️</button>
 
 <header>
     <h1>📘 My College Notes Website</h1>
@@ -186,7 +186,7 @@
     // ✅ Load saved theme on refresh
     if (localStorage.getItem("theme") === "light") {
         document.body.classList.remove("dark");
-        document.getElementById("modeToggle").innerText = "🌙 Dark Mode";
+        document.getElementById("modeToggle").innerText = "🌙";
         document.getElementById("modeToggle").style.background = "white";
         document.getElementById("modeToggle").style.color = "black";
     }
@@ -195,13 +195,13 @@
         if (document.body.classList.contains("dark")) {
             document.body.classList.remove("dark");
             localStorage.setItem("theme", "light");
-            document.getElementById("modeToggle").innerText = "🌙 Dark Mode";
+            document.getElementById("modeToggle").innerText = "🌙";
             document.getElementById("modeToggle").style.background = "white";
             document.getElementById("modeToggle").style.color = "black";
         } else {
             document.body.classList.add("dark");
             localStorage.setItem("theme", "dark");
-            document.getElementById("modeToggle").innerText = "☀️ Light Mode";
+            document.getElementById("modeToggle").innerText = "☀️";
             document.getElementById("modeToggle").style.background = "#222";
             document.getElementById("modeToggle").style.color = "white";
         }
